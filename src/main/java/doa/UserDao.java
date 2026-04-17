@@ -1,6 +1,6 @@
 package doa;
 
-import model.User;
+import beans.User;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -142,6 +142,23 @@ public class UserDao {
         } catch (SQLException e) {
             throw new RuntimeException("Erreur loginExistsForOther", e);
         }
+    }
+
+    /* ------------------------------------------------------------------ */
+    /*  TROUVER PAR LOGIN (authentification)                               */
+    /* ------------------------------------------------------------------ */
+    public static User getByLogin(String login) {
+        String sql = "SELECT id, nom, prenom, login, password FROM users WHERE login = ?";
+        try (Connection con = getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, login);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) return map(rs);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur getByLogin", e);
+        }
+        return null;
     }
 
     /* ------------------------------------------------------------------ */

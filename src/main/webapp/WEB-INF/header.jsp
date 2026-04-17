@@ -11,39 +11,35 @@
 </head>
 <body>
 
-    <!-- SIDEBAR -->
     <div class="sidebar">
         <div class="logo">
-            <div class="logo-brand">&#128101;&nbsp; GESTION DES UTILISATEURS</div>
+            <div class="logo-brand">Gestion des utilisateurs</div>
         </div>
+        <nav class="nav-links">
+            <a href="${pageContext.request.contextPath}/list" class="nav-item" data-path="/list">Utilisateurs</a>
+            <a href="${pageContext.request.contextPath}/add"  class="nav-item" data-path="/add">Ajouter un utilisateur</a>
+        </nav>
 
-        <div class="nav-links">
-            <a href="${pageContext.request.contextPath}/list" class="nav-item" data-path="/list">
-                <span class="nav-icon">&#128101;</span> Utilisateurs
-            </a>
-            <a href="${pageContext.request.contextPath}/add" class="nav-item" data-path="/add">
-                <span class="nav-icon">&#10133;</span> Nouveau
+        <!-- Utilisateur connecté en bas de la sidebar -->
+        <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border);">
+            <div style="font-size:0.82rem; font-weight:600; color:var(--text);">
+                ${sessionScope.currentUser.prenom} ${sessionScope.currentUser.nom}
+            </div>
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.6rem;">
+                @${sessionScope.currentUser.login}
+            </div>
+            <a href="${pageContext.request.contextPath}/logout" class="btn btn-secondary btn-sm" style="width:100%; justify-content:center;">
+                D&eacute;connexion
             </a>
         </div>
     </div>
 
-    <!-- MAIN CONTENT WRAPPER -->
     <div class="main-content">
-
-        <!-- TOPBAR -->
         <div class="topbar">
             <span class="topbar-title">${not empty pageTitle ? pageTitle : 'Tableau de bord'}</span>
             <div class="topbar-right">
-                <span class="topbar-date">
-                    <%= new SimpleDateFormat("EEEE d MMMM yyyy", Locale.FRENCH).format(new Date()) %>
-                </span>
-                <div class="admin-info" style="text-align:right;">
-                    <strong>Administrateur</strong>
-                    <span>Admin</span>
-                </div>
-                <div class="admin-avatar">AD</div>
+                <%= new SimpleDateFormat("d MMMM yyyy", Locale.FRENCH).format(new Date()) %>
             </div>
         </div>
 
-        <!-- DYNAMIC CONTENT START -->
         <div class="content-wrapper">
