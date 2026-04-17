@@ -1,0 +1,39 @@
+# ===== Eclipse =====
+.classpath
+.project
+.settings/
+.factorypath
+
+# ===== Build output =====
+build/
+bin/
+target/
+*.class
+
+# ===== Dépendances JAR (à réinstaller manuellement) =====
+src/main/webapp/WEB-INF/lib/*.jar
+
+# ===== Tomcat / serveur =====
+*.war
+*.ear
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== Docker volumes =====
+mysql-data/
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Claude Code =====
+.claude/
+
+# ===== IDE divers =====
+*.swp
+*.swo
+.idea/
+*.iml
