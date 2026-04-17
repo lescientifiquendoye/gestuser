@@ -29,9 +29,7 @@ mysql-data/
 Thumbs.db
 desktop.ini
 
-# ===== Claude Code =====
-.claude/
-.CLAUDE
+
 
 # ===== IDE divers =====
 *.swp
